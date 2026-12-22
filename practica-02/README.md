@@ -2,11 +2,15 @@
 
 Laboratorio 1.6.8 · Cisco Packet Tracer
 
-**Guía de ejecución.** Las transferencias y restauraciones están pendientes de verificación en el simulador. Usar un proyecto independiente para evitar cambios en otros laboratorios.
+**Resultados en Packet Tracer**
+
+- S1 transfirió 1889 bytes a TFTP. Tras devolverle el nombre S1, la restauración de `Switch1-confg.txt` recuperó el indicador `Switch1#`.
+- R1 guardó 871 bytes en flash y otros 871 en TFTP. Para verificar cada copia se cambió temporalmente el nombre del router. Ambas restauraciones recuperaron `R1#`.
+- Las pruebas se hicieron sobre la configuración activa. El reinicio desde cero y la sección USB se incluyen como procedimiento sin verificar.
 
 ## 1. Preparar la red
 
-Conectar con cobre directo PC-A Fa0 a S1 Gi1/0/6 y S1 Gi1/0/5 a R1 G0/0/1. Se propone un Catalyst 9200L, un ISR4331 y un Server-PT llamado PC-A para disponer de TFTP.
+Conectar con cobre directo PC-A Fa0 a S1 Gi1/0/6 y S1 Gi1/0/5 a R1 G0/0/1. Se utilizó un Catalyst 9200L, un ISR4331 y un Server-PT (Server0 en el diagrama) como PC-A para disponer de TFTP.
 
 | Equipo | Interfaz | IPv4 /24 | Puerta de enlace |
 |---|---|---|---|
@@ -53,7 +57,7 @@ Los puertos de acceso 5 y 6 permanecen activos. Adaptar los rangos si cambia el 
 enable
 configure terminal
 hostname S1
-no ip domain-lookup
+no ip domain lookup
 service password-encryption
 enable secret <CLAVE_ENABLE>
 banner motd #Acceso no autorizado prohibido.#
@@ -70,9 +74,6 @@ interface range gi1/0/1 - 4
  shutdown
  exit
 interface range gi1/0/7 - 24
- shutdown
- exit
-interface range gi1/1/1 - 4
  shutdown
  exit
 interface vlan 1
@@ -142,7 +143,12 @@ Usar el nombre `R1-running-config-backup`. Verificarlo con `dir flash:` y, si es
 Con la copia verificada, repetir el reinicio limpio del apartado anterior. Desde el modo privilegiado restaurar sin depender de la red.
 
 ```text
-copy flash:R1-running-config-backup running-config
+copy flash: running-config
+```
+
+Cuando IOS pida el origen, escribir `R1-running-config-backup`. Aceptar el destino con Enter y comprobar la interfaz.
+
+```text
 show ip interface brief
 ```
 
