@@ -36,7 +36,7 @@ Desde el modo privilegiado, sustituir los marcadores por las claves del laborato
 ```text
 configure terminal
 hostname S1
-no ip domain-lookup
+no ip domain lookup
 service password-encryption
 enable secret <CLAVE_ENABLE>
 banner motd #Acceso no autorizado prohibido.#
@@ -106,4 +106,4 @@ El switch aprende la MAC de origen de las tramas que recibe. Se espera encontrar
 
 La PDU simple ICMP de PC-A a S1 dio **Successful**.
 
-**Verificación pendiente:** ping IPv6, acceso Telnet, recuento posterior al tráfico y opciones disponibles en la ayuda del modelo.
+El ping IPv6 a `2001:db8:acad:1::2` recibió 4 de 4 respuestas. Telnet abrió la conexión con `192.168.1.2` y solicitó la contraseña. El tiempo de espera expiró antes de confirmar el acceso. Quedan por comprobar el inicio de sesión, el recuento MAC después del tráfico y las opciones de ayuda.
