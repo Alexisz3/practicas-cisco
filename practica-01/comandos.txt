@@ -1,6 +1,7 @@
 ! PRACTICA 1 - Alexis
 ! Comandos por bloques. Ejecutar cada bloque en el equipo indicado.
-! Revision personalizada pendiente de aplicar y comprobar en el archivo PKT.
+! Nombres y descriptions aplicados y comprobados en el archivo PKT.
+! Claves personalizadas pendientes de aplicar en el archivo PKT.
 ! Claves exclusivas de laboratorio, publicadas para revision del profesor.
 ! Las lineas con ! son comentarios. Los pasos de consola y PC no se pegan juntos.
 

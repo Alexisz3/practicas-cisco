@@ -9,9 +9,9 @@ Los archivos contienen los comandos y comentarios por equipo, con nombres y clav
 
 | Práctica | Nombres y descriptions en el .pkt | Claves propias en el .pkt |
 |---|---|---|
-| 1 | Pendiente | Pendiente |
-| 2 | Pendiente | Pendiente |
-| 3 | Pendiente | Pendiente |
+| 1 | Aplicados | Pendiente |
+| 2 | Aplicados | Pendiente |
+| 3 | Aplicados | Pendiente |
 | 4 | Aplicados | Pendiente |
 
 Los archivos .pkt se entregarán mediante Drive cuando esté disponible.
