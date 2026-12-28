@@ -60,6 +60,19 @@ show clock
 show login
 copy running-config startup-config
 
+! Switch Alexis-P3-S1 (2960) - nombre y descripcion de los enlaces
+enable
+configure terminal
+hostname Alexis-P3-S1
+interface FastEthernet0/5
+ description Hacia Alexis-P3-R1 Gi0/0/1
+ exit
+interface FastEthernet0/6
+ description Hacia PC-A FastEthernet0
+ exit
+end
+copy running-config startup-config
+
 ! 4. Conectividad y SSH
 ping 192.168.0.10
 ping 2001:db8:acad::10

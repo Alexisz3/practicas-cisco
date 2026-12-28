@@ -1,5 +1,6 @@
 ! PRACTICA 4 - Alexis - CDP y LLDP
-! Revision personalizada pendiente de aplicar y verificar en Packet Tracer.
+! Nombres, descriptions, CDP y LLDP aplicados y comprobados en Packet Tracer.
+! Claves personalizadas pendientes de aplicar en el archivo PKT.
 ! Claves publicas exclusivamente para este laboratorio.
 ! Ejecutar por equipo y por fase, sin pegar el archivo entero.
 
@@ -23,6 +24,14 @@ interface GigabitEthernet0/0/1
 description Hacia Alexis-P4-S1 Gi1/0/5
 ip address 10.22.0.1 255.255.255.0
 no shutdown
+exit
+interface GigabitEthernet0/0/0
+description Sin uso - administrativamente apagada
+shutdown
+exit
+interface GigabitEthernet0/0/2
+description Sin uso - administrativamente apagada
+shutdown
 exit
 end
 copy running-config startup-config
@@ -132,7 +141,7 @@ ping 10.22.0.2
 ping 10.22.0.3
 show cdp entry Alexis-P4-S1
 
-! FASE 3 - R1 - LLDP; ejecucion aun pendiente de confirmar
+! FASE 3 - R1 - LLDP
 configure terminal
 no cdp run
 lldp run
@@ -146,7 +155,7 @@ copy running-config startup-config
 ! Pulsar Enter y esperar anuncios LLDP.
 show lldp neighbors
 
-! FASE 3 - S1 - LLDP; ejecucion aun pendiente de confirmar
+! FASE 3 - S1 - LLDP
 configure terminal
 no cdp run
 lldp run
@@ -165,7 +174,7 @@ copy running-config startup-config
 ! Pulsar Enter y esperar anuncios LLDP.
 show lldp neighbors
 
-! FASE 3 - S2 - LLDP; ejecucion aun pendiente de confirmar
+! FASE 3 - S2 - LLDP
 configure terminal
 no cdp run
 lldp run
@@ -180,4 +189,5 @@ copy running-config startup-config
 show lldp neighbors
 
 ! S1 - consultar el identificador de chasis y los puertos de S2
-show lldp entry Alexis-P4-S2
+! show lldp entry no esta disponible en este modelo simulado.
+show lldp neighbors detail
