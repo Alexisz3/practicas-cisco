@@ -1,0 +1,133 @@
+! PRACTICA 2 - Alexis
+! Comandos por bloques. Ejecutar cada bloque en el equipo indicado.
+! Revision personalizada pendiente de aplicar y comprobar en el archivo PKT.
+! Claves exclusivas de laboratorio, publicadas para revision del profesor.
+! Las lineas con ! son comentarios. Los pasos de consola y PC no se pegan juntos.
+
+! Router Alexis-P2-R1
+enable
+configure terminal
+hostname Alexis-P2-R1
+no ip domain-lookup
+service password-encryption
+enable secret AlexisP2-Enable!
+banner motd #Acceso no autorizado prohibido.#
+line console 0
+password AlexisP2-Linea!
+login
+logging synchronous
+exit
+line vty 0 15
+password AlexisP2-Linea!
+login
+exit
+interface g0/0/1
+ description Hacia Alexis-P2-S1 Gi1/0/5
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+end
+copy running-config startup-config
+
+! Switch Alexis-P2-S1
+enable
+configure terminal
+hostname Alexis-P2-S1
+no ip domain lookup
+service password-encryption
+enable secret AlexisP2-Enable!
+banner motd #Acceso no autorizado prohibido.#
+line console 0
+password AlexisP2-Linea!
+login
+logging synchronous
+exit
+line vty 0 15
+password AlexisP2-Linea!
+login
+exit
+interface range gi1/0/1 - 4
+ description Puertos sin uso - administrativamente apagados
+ shutdown
+ exit
+interface range gi1/0/7 - 24
+ description Puertos sin uso - administrativamente apagados
+ shutdown
+ exit
+interface GigabitEthernet1/0/5
+ description Hacia Alexis-P2-R1 GigabitEthernet0/0/1
+ no shutdown
+ exit
+interface GigabitEthernet1/0/6
+ description Hacia servidor TFTP PC-A FastEthernet0
+ no shutdown
+ exit
+interface vlan 1
+ description Administracion del switch - VLAN 1
+ ip address 192.168.1.11 255.255.255.0
+ no shutdown
+ exit
+ip default-gateway 192.168.1.1
+end
+copy running-config startup-config
+
+! Switch Alexis-P2-S1
+ping 192.168.1.11
+ping 192.168.1.1
+
+! 2. Respaldar Alexis-P2-S1 y restaurarlo con otro nombre
+configure terminal
+hostname Alexis-P2-S1-Restaurado
+end
+copy running-config tftp:
+
+! 3. Restaurar Alexis-P2-R1 desde TFTP
+enable
+configure terminal
+interface g0/0/1
+ description Hacia Alexis-P2-S1 Gi1/0/5
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+end
+ping 192.168.1.3
+copy tftp: running-config
+
+! 4. Respaldo local en flash
+show file systems
+dir flash:
+copy running-config flash:
+
+! 4. Respaldo local en flash
+copy flash: running-config
+
+! 4. Respaldo local en flash
+show ip interface brief
+
+! 4. Respaldo local en flash
+configure terminal
+interface g0/0/1
+ description Hacia Alexis-P2-S1 Gi1/0/5
+ no shutdown
+end
+ping 192.168.1.3
+copy running-config startup-config
+
+! R1 - respaldo TFTP; respuestas a las preguntas de copy
+copy running-config tftp:
+192.168.1.3
+Alexis-P2-R1-confg
+
+! R1 - respaldo flash; aceptar destino cuando proceda
+copy running-config flash:
+Alexis-P2-R1-backup
+
+! R1 - restauracion TFTP; aceptar running-config con Enter
+copy tftp: running-config
+192.168.1.3
+Alexis-P2-R1-confg
+
+! S1 - respaldo TFTP
+copy running-config tftp:
+192.168.1.3
+Alexis-P2-S1-confg
+
+! Los reinicios limpios y USB de la guia aun no estan verificados.
