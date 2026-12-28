@@ -1,0 +1,63 @@
+! PRACTICA 1 - Alexis
+! Comandos por bloques. Ejecutar cada bloque en el equipo indicado.
+! Revision personalizada pendiente de aplicar y comprobar en el archivo PKT.
+! Claves exclusivas de laboratorio, publicadas para revision del profesor.
+! Las lineas con ! son comentarios. Los pasos de consola y PC no se pegan juntos.
+
+! 2. Comprobar el estado inicial
+enable
+show running-config
+show startup-config
+show interfaces vlan 1
+show version
+show interfaces gi1/0/6
+show vlan brief
+dir flash:
+
+! 3. Configurar y guardar
+configure terminal
+hostname Alexis-P1-S1
+no ip domain lookup
+service password-encryption
+enable secret AlexisP1-Enable!
+banner motd #Acceso no autorizado prohibido.#
+line console 0
+password AlexisP1-Linea!
+login
+logging synchronous
+exit
+line vty 0 15
+password AlexisP1-Linea!
+login
+transport input telnet
+exit
+interface GigabitEthernet1/0/6
+ description Hacia PC-A FastEthernet0
+ no shutdown
+ exit
+interface vlan 1
+ description Administracion del switch - VLAN 1
+ip address 192.168.1.2 255.255.255.0
+ipv6 address 2001:db8:acad:1::2/64
+ipv6 address fe80::2 link-local
+no shutdown
+exit
+ip default-gateway 192.168.1.1
+end
+write memory
+
+! 5. Pruebas desde PC-A y aprendizaje MAC
+ipconfig /all
+ping 192.168.1.10
+ping 2001:db8:acad:1::10
+ping 192.168.1.2
+ping 2001:db8:acad:1::2
+telnet 192.168.1.2
+
+! 5. Pruebas desde PC-A y aprendizaje MAC
+clear mac address-table dynamic
+show mac address-table
+show mac address-table
+show mac address-table ?
+show mac address-table dynamic
+show mac address-table static
