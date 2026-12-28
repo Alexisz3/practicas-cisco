@@ -1,0 +1,72 @@
+! PRACTICA 3 - Alexis
+! Comandos por bloques. Ejecutar cada bloque en el equipo indicado.
+! Revision personalizada pendiente de aplicar y comprobar en el archivo PKT.
+! Claves exclusivas de laboratorio, publicadas para revision del profesor.
+! Las lineas con ! son comentarios. Los pasos de consola y PC no se pegan juntos.
+
+! 2. Configuración de Alexis-P3-R1
+enable
+configure terminal
+hostname Alexis-P3-R1
+ip domain-name ccna-lab.com
+no ip domain-lookup
+service password-encryption
+security passwords min-length 12
+username AlexisSSH secret AlexisP3-SSH!
+enable secret AlexisP3-Enable!
+crypto key generate rsa
+2048
+ip ssh version 2
+line console 0
+ password AlexisP3-Consola!
+ exec-timeout 4 0
+ login
+ exit
+line vty 0 15
+ password AlexisP3-Vty!
+ exec-timeout 4 0
+ transport input ssh
+ login local
+ exit
+banner motd #Acceso no autorizado prohibido.#
+login block-for 120 attempts 3 within 60
+ipv6 unicast-routing
+
+! 3. Interfaces y guardado
+interface GigabitEthernet0/0/0
+ description Hacia PC-B FastEthernet0
+ ip address 192.168.0.1 255.255.255.0
+ ipv6 address 2001:db8:acad::1/64
+ ipv6 address fe80::1 link-local
+ no shutdown
+ exit
+interface GigabitEthernet0/0/1
+ description Hacia Alexis-P3-S1 Fa0/5
+ ip address 192.168.1.1 255.255.255.0
+ ipv6 address 2001:db8:acad:1::1/64
+ ipv6 address fe80::1 link-local
+ no shutdown
+ exit
+interface Loopback0
+ description Interfaz virtual de administracion - sin cable fisico
+ ip address 10.0.0.1 255.255.255.0
+ ipv6 address 2001:db8:acad:2::1/64
+ ipv6 address fe80::1 link-local
+ no shutdown
+ exit
+end
+clock set 19:46:00 21 Dec 2026
+show clock
+show login
+copy running-config startup-config
+
+! 4. Conectividad y SSH
+ping 192.168.0.10
+ping 2001:db8:acad::10
+ssh -l AlexisSSH 10.0.0.1
+ssh -l AlexisSSH 2001:db8:acad:2::1
+
+! 6. Autoconfiguración IPv6 de PC-B
+ipconfig /all
+ping fe80::1
+ping 2001:db8:acad::1
