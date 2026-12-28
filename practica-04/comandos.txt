@@ -1,0 +1,183 @@
+! PRACTICA 4 - Alexis - CDP y LLDP
+! Revision personalizada pendiente de aplicar y verificar en Packet Tracer.
+! Claves publicas exclusivamente para este laboratorio.
+! Ejecutar por equipo y por fase, sin pegar el archivo entero.
+
+! FASE 1 - R1
+enable
+configure terminal
+hostname Alexis-P4-R1
+no ip domain-lookup
+service password-encryption
+enable secret AlexisP4-Enable!
+banner motd #Solo acceso autorizado - Laboratorio Alexis.#
+line console 0
+password AlexisP4-Consola!
+login
+exit
+line vty 0 15
+password AlexisP4-Vty!
+login
+exit
+interface GigabitEthernet0/0/1
+description Hacia Alexis-P4-S1 Gi1/0/5
+ip address 10.22.0.1 255.255.255.0
+no shutdown
+exit
+end
+copy running-config startup-config
+! Pulsar Enter para aceptar startup-config.
+
+! FASE 1 - S1
+enable
+configure terminal
+hostname Alexis-P4-S1
+no ip domain lookup
+service password-encryption
+enable secret AlexisP4-Enable!
+banner motd #Solo acceso autorizado - Laboratorio Alexis.#
+line console 0
+password AlexisP4-Consola!
+login
+exit
+line vty 0 15
+password AlexisP4-Vty!
+login
+exit
+interface GigabitEthernet1/0/1
+description Hacia Alexis-P4-S2 Gi1/0/1
+no shutdown
+exit
+interface GigabitEthernet1/0/5
+description Hacia Alexis-P4-R1 Gi0/0/1
+no shutdown
+exit
+interface range GigabitEthernet1/0/2 - 4
+description Sin uso - administrativamente apagados
+shutdown
+exit
+interface range GigabitEthernet1/0/6 - 24
+description Sin uso - administrativamente apagados
+shutdown
+exit
+end
+copy running-config startup-config
+! Pulsar Enter para aceptar startup-config.
+
+! FASE 1 - S2
+enable
+configure terminal
+hostname Alexis-P4-S2
+no ip domain lookup
+service password-encryption
+enable secret AlexisP4-Enable!
+banner motd #Solo acceso autorizado - Laboratorio Alexis.#
+line console 0
+password AlexisP4-Consola!
+login
+exit
+line vty 0 15
+password AlexisP4-Vty!
+login
+exit
+interface GigabitEthernet1/0/1
+description Hacia Alexis-P4-S1 Gi1/0/1
+no shutdown
+exit
+interface range GigabitEthernet1/0/2 - 24
+description Sin uso - administrativamente apagados
+shutdown
+exit
+end
+copy running-config startup-config
+! Pulsar Enter para aceptar startup-config.
+
+! FASE 2 - R1 antes de configurar las SVI
+show cdp
+show cdp interface
+show ip interface brief
+show cdp neighbors
+show cdp entry Alexis-P4-S1
+! S1
+show cdp neighbors
+show cdp ?
+! show cdp traffic no esta disponible en este modelo simulado.
+
+! S1 - configurar administracion despues de la consulta CDP inicial
+configure terminal
+interface vlan 1
+description Administracion de Alexis-P4-S1 - VLAN 1
+ip address 10.22.0.2 255.255.255.0
+no shutdown
+exit
+ip default-gateway 10.22.0.1
+end
+copy running-config startup-config
+! Pulsar Enter.
+
+! S2 - configurar administracion despues de la consulta CDP inicial
+configure terminal
+interface vlan 1
+description Administracion de Alexis-P4-S2 - VLAN 1
+ip address 10.22.0.3 255.255.255.0
+no shutdown
+exit
+ip default-gateway 10.22.0.1
+end
+copy running-config startup-config
+! Pulsar Enter.
+
+! R1 - comprobaciones
+ping 10.22.0.2
+ping 10.22.0.3
+show cdp entry Alexis-P4-S1
+
+! FASE 3 - R1 - LLDP; ejecucion aun pendiente de confirmar
+configure terminal
+no cdp run
+lldp run
+interface GigabitEthernet0/0/1
+description Hacia Alexis-P4-S1 Gi1/0/5
+lldp transmit
+lldp receive
+exit
+end
+copy running-config startup-config
+! Pulsar Enter y esperar anuncios LLDP.
+show lldp neighbors
+
+! FASE 3 - S1 - LLDP; ejecucion aun pendiente de confirmar
+configure terminal
+no cdp run
+lldp run
+interface GigabitEthernet1/0/1
+description Hacia Alexis-P4-S2 Gi1/0/1
+lldp transmit
+lldp receive
+exit
+interface GigabitEthernet1/0/5
+description Hacia Alexis-P4-R1 Gi0/0/1
+lldp transmit
+lldp receive
+exit
+end
+copy running-config startup-config
+! Pulsar Enter y esperar anuncios LLDP.
+show lldp neighbors
+
+! FASE 3 - S2 - LLDP; ejecucion aun pendiente de confirmar
+configure terminal
+no cdp run
+lldp run
+interface GigabitEthernet1/0/1
+description Hacia Alexis-P4-S1 Gi1/0/1
+lldp transmit
+lldp receive
+exit
+end
+copy running-config startup-config
+! Pulsar Enter y esperar anuncios LLDP.
+show lldp neighbors
+
+! S1 - consultar el identificador de chasis y los puertos de S2
+show lldp entry Alexis-P4-S2
